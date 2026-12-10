@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر ورشة الطباعة</title>
+<meta name="description" content="متابعة مصاريف وفواتير ومخزون فيلامنت وطباعات ورشة الطباعة ثلاثية الأبعاد">
+<meta name="theme-color" content="#16181d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="دفتر الطباعة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="shell" hidden>
+<header class="top">
+ <h1>دفتر ورشة الطباعة</h1>
+ <button class="sync" id="sync" type="button" title="مزامنة الآن"><i class="dot" id="dot"></i><span id="syncTxt">…</span></button>
+ <button class="btn" id="addBtn" type="button">+ إضافة</button>
+</header>
+<nav class="tabs" id="tabs">
+ <a href="#overview" data-v="overview">الرئيسية</a>
+ <a href="#expenses" data-v="expenses">الفواتير والمصاريف</a>
+ <a href="#stock" data-v="stock">المخزون</a>
+ <a href="#jobs" data-v="jobs">الطباعات والمبيعات</a>
+ <a href="#prefs" data-v="prefs">الإعدادات</a>
+</nav>
+<main id="view"></main>
+<button class="fab" id="fab" type="button" aria-label="إضافة">+</button>
+</div>
+<div id="gate"><div class="auth"><div class="md"><p>جاري التحميل…</p></div></div></div>
+<div class="ov" id="ov" hidden><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<div id="toast" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
