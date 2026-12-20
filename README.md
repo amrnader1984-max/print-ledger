@@ -36,3 +36,8 @@
 
 ## نسخ احتياطي
 البيانات على Supabase، وكمان تقدر تنزل CSV/JSON من الإعدادات في أي وقت. ملحوظة: المشاريع المجانية على Supabase بتتوقف مؤقتًا لو مااتفتحتش أسبوع — بتفتحها تاني من لوحة التحكم بضغطة، والبيانات مش بتضيع.
+
+## الإدخال الذكي + مزامنة الشيت (مرة واحدة)
+1. Supabase → SQL Editor: شغّل آخر جزء في `supabase/schema.sql` (جدول `feed_tokens`).
+2. Edge Functions: انشر `supabase/functions/extract` و `supabase/functions/feed` (الأخيرة مع **Verify JWT = off**).
+3. Edge Functions → Secrets: أضف `ANTHROPIC_API_KEY` (من console.anthropic.com).

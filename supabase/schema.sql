@@ -84,3 +84,16 @@ create policy "receipts own update" on storage.objects for update to authenticat
   using (bucket_id = 'receipts' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "receipts own delete" on storage.objects for delete to authenticated
   using (bucket_id = 'receipts' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- 6) لينك المزامنة مع Google Sheets / Excel (توكن سري لكل مستخدم)
+create table if not exists public.feed_tokens (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  token   text not null unique,
+  created_at timestamptz not null default now()
+);
+alter table public.feed_tokens enable row level security;
+drop policy if exists "own token" on public.feed_tokens;
+create policy "own token" on public.feed_tokens for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.feed_tokens from anon;
+grant select, insert, update, delete on public.feed_tokens to authenticated;
