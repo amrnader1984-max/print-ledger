@@ -1,6 +1,6 @@
-// بيانات مشروع Supabase بتاعك (Project Settings → API).
-// الـ anon key معمول عشان يتحط في كود الموقع؛ بياناتك محمية بقواعد الأمان (RLS) في قاعدة البيانات.
+// بيانات مشروع Supabase (Project Settings → API Keys).
+// الـ publishable key معمول عشان يتحط في كود الموقع؛ بياناتك محمية بتسجيل الدخول وقواعد الأمان (RLS).
 window.PL_CONFIG = {
-  url: "",
-  key: ""
+  url: "https://gmdwcoodldkhdduohlgg.supabase.co",
+  key: "sb_publishable_Kgj7kF4MbeYVWqYkci3h7A_ql75y4Lm"
 };
