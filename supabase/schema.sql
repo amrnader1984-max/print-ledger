@@ -35,6 +35,10 @@ create policy "own rows insert" on public.items for insert to authenticated with
 create policy "own rows update" on public.items for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "own rows delete" on public.items for delete to authenticated using ((select auth.uid()) = user_id);
 
+-- صلاحية الوصول من التطبيق (المشاريع الجديدة مش بتديها لوحدها)؛ الأمان الفعلي من قواعد RLS اللي فوق
+revoke all on public.items from anon;
+grant select, insert, update, delete on public.items to authenticated;
+
 -- 3) مزامنة لحظية بين الأجهزة
 do $$ begin
   alter publication supabase_realtime add table public.items;
@@ -59,6 +63,9 @@ create or replace view public.jobs_v with (security_invoker = true) as
          data->>'spoolLabel' as filament, (data->>'grams')::numeric as grams, (data->>'hours')::numeric as hours,
          (data->>'cost')::numeric as cost, (data->>'sale')::numeric as sale, data->>'status' as status, server_at
   from public.items where kind = 'jobs' and not deleted;
+
+revoke all on public.expenses_v, public.spools_v, public.jobs_v from anon;
+grant select on public.expenses_v, public.spools_v, public.jobs_v to authenticated;
 
 -- 5) تخزين صور الفواتير (خاص، كل مستخدم في فولدر باسمه)
 insert into storage.buckets (id, name, public, file_size_limit)
